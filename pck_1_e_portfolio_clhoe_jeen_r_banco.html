@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clhoe Jeen R. Banco — PCK 1 E-Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Configure custom font families on top of Tailwind CSS
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       CUSTOM VISUAL EFFECTS: PARALLAX MOUNTAINS, PINE TREES & TOPOGRAPHY
+       ========================================================================= */
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen hero stage for parallax mountain & pine tree layers */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0d1b2a 55%, #070b14 100%);
+    }
+
+    /* Background mountain layer with smooth scroll parallax */
+    .mountain-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      z-index: 1;
+      will-change: transform, opacity;
+      transition: opacity 0.08s linear;
+    }
+
+    /* Bottom fade-out gradient blending mountains into the dark narrative section */
+    .hero-fade-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 11, 20, 0.25) 0%,
+        rgba(7, 11, 20, 0.12) 42%,
+        rgba(7, 11, 20, 0.8) 82%,
+        #070b14 100%
+      );
+    }
+
+    /* Left and right SVG pine tree silhouettes framing the hero */
+    .pine-left,
+    .pine-right {
+      position: absolute;
+      bottom: -10px;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 -12px 26px rgba(0, 0, 0, 0.72));
+    }
+
+    .pine-left {
+      left: -24px;
+      width: clamp(190px, 30vw, 480px);
+    }
+
+    .pine-right {
+      right: -24px;
+      width: clamp(190px, 30vw, 480px);
+    }
+
+    /* Dark topographic contour backdrop */
+    .topo-dark {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(45, 212, 191, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 68%, rgba(56, 189, 248, 0.08), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 100 40, 220 200, 380 110 C 490 50, 560 150, 650 100'/%3E%3Cpath d='M-50 200 C 120 110, 240 280, 400 180 C 510 110, 570 220, 650 180'/%3E%3Cpath d='M-50 290 C 140 210, 250 370, 420 270 C 530 200, 580 300, 650 270'/%3E%3Cpath d='M-50 390 C 130 310, 260 460, 430 370 C 540 310, 590 400, 650 370'/%3E%3Cpath d='M-50 490 C 110 420, 250 550, 410 470 C 520 410, 580 490, 650 470'/%3E%3Ccircle cx='310' cy='240' r='85'/%3E%3Ccircle cx='310' cy='240' r='135'/%3E%3Ccircle cx='310' cy='240' r='190'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Light topographic contour backdrop for lower sections */
+    .topo-light {
+      background-color: #f8fafc;
+      color: #0f172a;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(20, 184, 166, 0.08), transparent 40%),
+        radial-gradient(circle at 16% 82%, rgba(14, 165, 233, 0.07), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f172a' stroke-opacity='0.055' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 100 40, 220 200, 380 110 C 490 50, 560 150, 650 100'/%3E%3Cpath d='M-50 200 C 120 110, 240 280, 400 180 C 510 110, 570 220, 650 180'/%3E%3Cpath d='M-50 290 C 140 210, 250 370, 420 270 C 530 200, 580 300, 650 270'/%3E%3Cpath d='M-50 390 C 130 310, 260 460, 430 370 C 540 310, 590 400, 650 370'/%3E%3Cpath d='M-50 490 C 110 420, 250 550, 410 470 C 520 410, 580 490, 650 470'/%3E%3Ccircle cx='280' cy='310' r='90'/%3E%3Ccircle cx='280' cy='310' r='145'/%3E%3Ccircle cx='280' cy='310' r='205'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Interactive folder card hover elevation and inner paper lift */
+    .folder-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 42px -15px rgba(45, 212, 191, 0.25);
+    }
+    .folder-card:hover .folder-sheet-1 {
+      transform: translateY(-10px) rotate(-3deg);
+    }
+    .folder-card:hover .folder-sheet-2 {
+      transform: translateY(-14px) rotate(3deg);
+    }
+    .folder-sheet-1,
+    .folder-sheet-2 {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-teal-400 selection:text-slate-950">
+
+  <!-- =========================================================================
+       PORTFOLIO CONFIGURATION (EDIT IMAGE FILENAMES OR CONTENT EASILY HERE)
+       ========================================================================= -->
+  <script>
+    const PORTFOLIO_CONFIG = {
+      // 1. HOME SECTION
+      home: {
+        badge: "PCK 1 • FACILITATING LEARNER-CENTERED TEACHING",
+        title: "Clhoe Jeen R. Banco",
+        subtitle: "PCK 1 E-Portfolio — Facilitating Learner-Centered Teaching",
+        mountainImage: "Mountain.webp",
+        homePortrait: "b29ed167-4d2c-4b00-bd04-1f2a0332b3fe-removebg-preview.jpg"
+      },
+
+      // 2. ABOUT SECTION
+      about: {
+        heading: "About Me",
+        heroGraphic: "Spidey-removebg-preview.jpg",
+        aboutPortrait: "5520ae7a-de6d-46fa-bfc1-bbdb713d6036-removebg-preview.png",
+        bio: "Ever since I was in kindergarten, I dreamed of becoming a teacher. However, by senior high school, my dreams shifted toward working on a cruise ship, where I could travel to different countries for free and pursue my love for cooking. When I entered my first year of college, financial constraints prevented me from taking my dream course, and I initially struggled to accept the path I was on. Now, as a third-year student volunteering in the ARAL program, teaching real learners changed my perspective—becoming an educator is a rewarding calling after all. As a future teacher, I want students to enjoy their youth without heavy pressure. I believe every learner brings unique strengths and paces, deserving a safe, loving, welcoming environment where they learn while having fun.",
+        quote: "When a student's feel loved and un pressured, curiosity takes the lead and that's where true learning begins"
+      },
+
+      // 3. COURSE OVERVIEW SECTION
+      courseOverview: {
+        heading: "Course Overview",
+        courseTitle: "PCK 1 — Facilitating Learner-Centered Teaching",
+        description: "PCK 1 explores the psychological, cognitive, and sociocultural principles behind how students actively learn. It equips future educators with practical strategies to design engaging instructions tailored to diverse learners needs, fostering critical thinking, motivation, and meaningful classroom experience where every student thrives at their own pace."
+      },
+
+      // 4. ACTIVITIES FOLDERS
+      folders: {
+        // Folder 1: Activities
+        activities: {
+          title: "Activities",
+          subtitle: "Classroom tasks, reflections, and upcoming entries",
+          entries: [
+            {
+              title: "Yellow Identity",
+              images: ["f40eb20d-0bcc-45f0-bb0c-89036c9fa69a.jfif"],
+              reflection: "Activity 1 (in the first activities folder) was the very first activity we conducted in this subject. Through it, I realized that my classmates and I share connections through our dreams, experiences, interests, and even our strengths and weaknesses. It also reminded me that everyone fights their own battles in life, which is why we need to be thoughtful and understanding toward others.",
+              isBlank: false
+            },
+            {
+              title: "A-C-E Chant (Metacognition)",
+              images: [
+                "f4928a34-2f9a-4ac3-b7a7-25b08758c6b4.jfif",
+                "e575b19d-ce9c-4617-b54d-549c589ce956.jfif"
+              ],
+              reflection: "This activity helped me reflect on my learning process through a chant. Although it felt a bit challenging since I don't dance or sing, completing the activity helped me recognize the study habits and routines I consistently use to learn.",
+              isBlank: false
+            },
+            {
+              title: "Recitation",
+              images: [
+                "ac37c8ad-817b-48a6-b69e-5491ee6077d4.jfif",
+                "ac37c8ad-817b-48a6-b69e-5491ee6077d4 (1).jfif"
+              ],
+              reflection: "During the recitation, I experienced a range of emotions—nervousness, excitement, and happiness. I felt nervous because we were blindfolded and couldn't see anything while answering, excited because it was our first time conducting an online recitation, and happy because I got through it and answered the questions. One key takeaway from this experience is to stay prepared, review our notes, and think of possible questions ahead of time.",
+              isBlank: false
+            },
+            {
+              title: "Quiz",
+              images: ["22ba69bf-1825-49eb-a6a4-b4d34df18f12.jfif"],
+              reflection: "This was our very first quiz in this subject with Ma'am Agnes, so we all felt nervous since we were new and unfamiliar with how she conducts quizzes. Seeing the worksheet made me practically blank out because it was an identification test with many discussed subtopics that felt alike yet subtly different. It was quite overwhelming—and because I hadn't reviewed beforehand, it was really difficult.",
+              isBlank: false
+            },
+            {
+              title: "Ice-Breaker",
+              images: ["7fd6bd46-f6bb-4c4b-b4d5-2dff20577515.jfif"],
+              reflection: "I really enjoyed this activity—not only my own ice-breaker, but my classmates' ice-breaker activities as well. It made me realize how valuable ice-breakers are in the classroom, as they capture students' attention and energize them so they are ready to listen, ask questions, and participate once class begins.",
+              isBlank: false
+            },
+            {
+              title: "Multiple Intelligence",
+              images: ["edited-image.png"],
+              reflection: "Planning this activity was quite challenging since we had to design one targeting logical-mathematical intelligence that the class had not yet experienced, though we still managed to think of a good idea. Our only mistake was with the rubrics: we only used three point tiers—5, 3, and 1—instead of 3, 2, 1 or 5, 4, 3, 2, and 1. We felt guilty about this oversight because we ended up rushing the rubrics an hour before class after forgetting to prepare them earlier.",
+              isBlank: false
+            },
+            {
+              title: "Solve the Puzzle",
+              images: ["7b4d98b2-ca37-4dfd-bdd4-eeddea2b5558.jfif"],
+              reflection: "This activity was engaging because it encouraged student collaboration and challenged our critical thinking as we worked toward the solution. Through clear communication with my group members, we were able to find the answer quickly and accurately. We felt so happy to be the first group to solve the puzzle.",
+              isBlank: false
+            },
+            {
+              title: "Upcoming Activity Slot 1 (Blank)",
+              images: [],
+              reflection: "Reserved blank entry—add your next activity title, photo(s), and reflection here once completed.",
+              isBlank: true
+            },
+            {
+              title: "Upcoming Activity Slot 2 (Blank)",
+              images: [],
+              reflection: "Reserved blank entry—add your next activity title, photo(s), and reflection here once completed.",
+              isBlank: true
+            }
+          ]
+        },
+
+        // Folder 2: Most Successful Output
+        successful: {
+          title: "Most Successful Output",
+          subtitle: "Milestones and proudest performance in PCK 1",
+          entries: [
+            {
+              title: "My Top 1",
+              images: [
+                "e575b19d-ce9c-4617-b54d-549c589ce956 (1).jfif",
+                "f4928a34-2f9a-4ac3-b7a7-25b08758c6b4 (1).jfif"
+              ],
+              reflection: "The most successful output/performance for me was the A-C-E CHANT (Metacognition) because I'm not into dance or music, yet I was able to create a chant and perform it in front of the class—that was a real milestone for me. Completing this task made me realize not just how I learn, but also that I can do more than I thought I could.",
+              isBlank: false
+            }
+          ]
+        },
+
+        // Folder 3: Output Needs Improvement
+        improvement: {
+          title: "Output Needs Improvement",
+          subtitle: " honest self-assessment and lessons for growth",
+          entries: [
+            {
+              title: "Efforts Meets Result",
+              images: ["22ba69bf-1825-49eb-a6a4-b4d34df18f12 (1).jfif"],
+              reflection: "For me, the output that needs improvement is the quiz because, honestly, it wasn't really that hard if you had reviewed all the topics discussed. On my part, I didn't review because I prioritized activities in another subject. I wasn't satisfied with the score I got because I know I could have gotten a higher score if I had reviewed the topics. I wish I had put some effort and time into reviewing the topics so I would get a score that satisfies me, because I know I really do my best.",
+              isBlank: false
+            }
+          ]
+        }
+      },
+
+      // 5. CLOSING REFLECTION
+      closingReflection: {
+        heading: "Closing Reflection",
+        paragraph: "To conclude, we must always remember that every effort has its own results depending on the effort you put in. This subject helped me understand how to be a better educator, how to manage students, how important it is to get students' attention, how important it is to know learning styles, and so much more. All the activities I did—solo, by pair, and in groups—led me to become a better person and future educator. All the knowledge I gained here will surely be useful not just in the future, but on a daily basis.",
+        bottomQuote: "Behind every happy teacher is a classroom of genuinely happy and excited students."
+      }
+    };
+  </script>
+
+  <!-- =========================================================================
+       NAVIGATION / TABLE OF CONTENTS
+       ========================================================================= -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-4">
+    <nav aria-label="Table of Contents" class="max-w-5xl mx-auto flex items-center justify-between gap-2 px-4 sm:px-6 py-3 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 shadow-2xl">
+      <a href="#home" class="flex items-center gap-2 font-display font-bold text-white tracking-tight text-sm sm:text-base shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+        <span>Clhoe Jeen</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-xs lg:text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-teal-300 transition">Home</a>
+        <a href="#about" class="hover:text-teal-300 transition">About</a>
+        <a href="#course-overview" class="hover:text-teal-300 transition">Course Overview</a>
+        <a href="#activities" class="hover:text-teal-300 transition">Activities</a>
+        <a href="#closing-reflection" class="hover:text-teal-300 transition">Closing Reflection</a>
+      </div>
+
+      <button onclick="openFolderDrawer('activities')" class="px-4 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-teal-500/20 shrink-0">
+        Open Activities
+      </button>
+    </nav>
+
+    <!-- Mobile Quick Jump Bar -->
+    <div class="flex md:hidden items-center justify-center gap-2 mt-2 overflow-x-auto py-1">
+      <a href="#home" class="px-3 py-1 rounded-full bg-slate-900/90 text-slate-200 border border-white/10 text-[11px] font-medium whitespace-nowrap">Home</a>
+      <a href="#about" class="px-3 py-1 rounded-full bg-slate-900/90 text-slate-200 border border-white/10 text-[11px] font-medium whitespace-nowrap">About</a>
+      <a href="#course-overview" class="px-3 py-1 rounded-full bg-slate-900/90 text-slate-200 border border-white/10 text-[11px] font-medium whitespace-nowrap">Overview</a>
+      <a href="#activities" class="px-3 py-1 rounded-full bg-slate-900/90 text-slate-200 border border-white/10 text-[11px] font-medium whitespace-nowrap">Activities</a>
+      <a href="#closing-reflection" class="px-3 py-1 rounded-full bg-slate-900/90 text-slate-200 border border-white/10 text-[11px] font-medium whitespace-nowrap">Closing</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       1. HOME SECTION: PARALLAX MOUNTAINS + SVG PINE TREES + PORTRAIT
+       ========================================================================= -->
+  <section id="home" class="hero-stage flex items-center justify-center px-4 sm:px-6 pt-24 pb-16">
+    <!-- Background Mountain Layer -->
+    <div id="mountainLayer" class="mountain-layer"></div>
+
+    <!-- Foreground Left SVG Pine Trees -->
+    <div id="pineLeft" class="pine-left" aria-hidden="true">
+      <svg viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M92 105 L32 225 H68 L18 338 H60 L6 465 H178 L124 338 H166 L116 225 H152 Z" fill="#091928" />
+        <rect x="82" y="465" width="20" height="95" fill="#050d16" />
+        <path d="M212 24 L132 172 H178 L112 302 H168 L92 444 H158 L76 560 H348 L266 444 H332 L256 302 H312 L246 172 H292 Z" fill="#040a12" />
+        <path d="M335 255 L284 358 H314 L268 454 H306 L258 560 H410 L362 454 H400 L354 358 H384 Z" fill="#071320" />
+      </svg>
+    </div>
+
+    <!-- Foreground Right SVG Pine Trees -->
+    <div id="pineRight" class="pine-right" aria-hidden="true">
+      <svg viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M328 105 L268 225 H304 L254 338 H296 L242 465 H414 L360 338 H402 L352 225 H388 Z" fill="#091928" />
+        <rect x="318" y="465" width="20" height="95" fill="#050d16" />
+        <path d="M208 24 L128 172 H174 L108 302 H164 L88 444 H154 L72 560 H344 L262 444 H328 L252 302 H308 L242 172 H288 Z" fill="#040a12" />
+        <path d="M85 255 L34 358 H64 L18 454 H56 L8 560 H160 L112 454 H150 L104 358 H134 Z" fill="#071320" />
+      </svg>
+    </div>
+
+    <!-- Bottom Fade-Out Overlay -->
+    <div class="hero-fade-overlay"></div>
+
+    <!-- Hero Content & Portrait -->
+    <div id="heroContent" class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-center lg:text-left">
+      <div class="lg:col-span-7 space-y-5">
+        <span id="homeBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-slate-950/65 text-teal-300 border border-white/15 backdrop-blur-md">
+          PCK 1 • FACILITATING LEARNER-CENTERED TEACHING
+        </span>
+        <h1 id="homeTitle" class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] leading-[1.06]">
+          Clhoe Jeen R. Banco
+        </h1>
+        <p id="homeSubtitle" class="text-base sm:text-xl lg:text-2xl text-slate-100 font-normal max-w-2xl mx-auto lg:mx-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+          PCK 1 E-Portfolio — Facilitating Learner-Centered Teaching
+        </p>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+          <a href="#about" class="px-6 py-3 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm sm:text-base transition shadow-xl shadow-teal-500/25">
+            About Me
+          </a>
+          <a href="#activities" class="px-6 py-3 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white border border-white/20 backdrop-blur-md font-medium text-sm sm:text-base transition">
+            Explore Activities
+          </a>
+        </div>
+      </div>
+
+      <!-- Home Portrait Card -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-64 sm:w-80 rounded-3xl p-3 bg-slate-950/60 border border-white/15 backdrop-blur-md shadow-2xl">
+          <div id="homePortraitBox" class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-900/80 flex items-end justify-center cursor-zoom-in">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DARK NARRATIVE SECTIONS: ABOUT, COURSE OVERVIEW & ACTIVITIES FOLDERS
+       ========================================================================= -->
+  <main class="relative z-10 topo-dark">
+
+    <!-- 2. ABOUT SECTION (PLACED RIGHT BEFORE COURSE OVERVIEW) -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- About Portrait + Spidey Graphic Accent -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-72 sm:w-80 rounded-3xl p-3 bg-gradient-to-b from-slate-800/90 to-slate-950/95 border border-white/15 shadow-2xl">
+            <div id="aboutPortraitBox" class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-900/70 flex items-center justify-center cursor-zoom-in">
+              <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Spidey Hero Graphic Badge -->
+            <div id="spideyBadgeBox" onclick="openLightbox(PORTFOLIO_CONFIG.about.heroGraphic, 'Spidey Hero Graphic')" class="mt-3 p-2.5 rounded-2xl bg-slate-900/90 border border-white/10 flex items-center gap-3 cursor-zoom-in hover:border-teal-400/40 transition">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- About Bio & Featured Quotation -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Personal Narrative</p>
+            <h2 id="aboutHeading" class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+              About Me
+            </h2>
+          </div>
+
+          <p id="aboutBio" class="text-slate-200 leading-relaxed text-base sm:text-lg">
+            <!-- Populated by JavaScript -->
+          </p>
+
+          <!-- Featured Quote Block -->
+          <blockquote class="relative p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-teal-500/10 via-slate-900/90 to-sky-500/10 border border-teal-400/25 shadow-xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-300 block mb-2">Teaching Philosophy Quote</span>
+            <p id="aboutQuote" class="font-serif italic text-lg sm:text-2xl text-white leading-relaxed">
+              <!-- Populated by JavaScript -->
+            </p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COURSE OVERVIEW SECTION (IMMEDIATELY BELOW ABOUT) -->
+    <section id="course-overview" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="rounded-3xl p-7 sm:p-11 bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sky-400/15 text-sky-300 border border-sky-400/25">
+            Course Overview
+          </span>
+          <span id="courseOverviewTitle" class="text-xs sm:text-sm font-medium text-slate-400">
+            PCK 1 — Facilitating Learner-Centered Teaching
+          </span>
+        </div>
+
+        <h2 id="courseOverviewHeading" class="font-display font-bold text-2xl sm:text-4xl text-white mb-4">
+          Course Overview
+        </h2>
+
+        <p id="courseOverviewDescription" class="text-slate-200 text-base sm:text-lg leading-relaxed">
+          <!-- Populated by JavaScript -->
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. ACTIVITIES SECTION (3 INTERACTIVE FOLDERS) -->
+    <section id="activities" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-28">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">Portfolio Folders</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Activities</h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base">
+          Select a folder below to browse reflections, photos, and upcoming slots. Click any image inside a folder to zoom in full-screen.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Folder 1: Activities -->
+        <button onclick="openFolderDrawer('activities')" class="folder-card text-left group relative pt-7 focus:outline-none">
+          <div class="w-32 h-8 rounded-t-2xl bg-teal-500/90 ml-4"></div>
+          <div class="folder-sheet-1 absolute top-4 left-8 right-12 h-20 rounded-xl bg-slate-300/90 shadow"></div>
+          <div class="folder-sheet-2 absolute top-5 left-12 right-8 h-20 rounded-xl bg-white shadow"></div>
+          <div class="relative rounded-2xl rounded-tl-none p-6 bg-gradient-to-br from-slate-800/95 to-slate-900 border border-white/15 shadow-xl h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-xl bg-teal-400/15 text-teal-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </span>
+              <span id="badgeActivities" class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-400/15 text-teal-300">
+                9 Entries
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-teal-300 transition">Activities</h3>
+            <p class="mt-1.5 text-sm text-slate-300">
+              Yellow Identity, A-C-E Chant, Recitation, Quiz, Ice-Breaker, Multiple Intelligence, Solve the Puzzle & 2 blank slots.
+            </p>
+          </div>
+        </button>
+
+        <!-- Folder 2: Most Successful Output -->
+        <button onclick="openFolderDrawer('successful')" class="folder-card text-left group relative pt-7 focus:outline-none">
+          <div class="w-36 h-8 rounded-t-2xl bg-emerald-500/90 ml-4"></div>
+          <div class="folder-sheet-1 absolute top-4 left-8 right-12 h-20 rounded-xl bg-slate-300/90 shadow"></div>
+          <div class="folder-sheet-2 absolute top-5 left-12 right-8 h-20 rounded-xl bg-white shadow"></div>
+          <div class="relative rounded-2xl rounded-tl-none p-6 bg-gradient-to-br from-slate-800/95 to-slate-900 border border-white/15 shadow-xl h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </span>
+              <span id="badgeSuccessful" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-300">
+                1 Entry
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition">Most Successful Output</h3>
+            <p class="mt-1.5 text-sm text-slate-300">
+              Featuring My Top 1 — A-C-E CHANT (Metacognition) and personal growth milestone.
+            </p>
+          </div>
+        </button>
+
+        <!-- Folder 3: Output Needs Improvement -->
+        <button onclick="openFolderDrawer('improvement')" class="folder-card text-left group relative pt-7 focus:outline-none">
+          <div class="w-36 h-8 rounded-t-2xl bg-amber-500/90 ml-4"></div>
+          <div class="folder-sheet-1 absolute top-4 left-8 right-12 h-20 rounded-xl bg-slate-300/90 shadow"></div>
+          <div class="folder-sheet-2 absolute top-5 left-12 right-8 h-20 rounded-xl bg-white shadow"></div>
+          <div class="relative rounded-2xl rounded-tl-none p-6 bg-gradient-to-br from-slate-800/95 to-slate-900 border border-white/15 shadow-xl h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </span>
+              <span id="badgeImprovement" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-300">
+                1 Entry
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-300 transition">Output Needs Improvement</h3>
+            <p class="mt-1.5 text-sm text-slate-300">
+              Featuring Efforts Meets Result — reflecting on preparation, time management, and review habits.
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. LIGHT SECTION: CLOSING REFLECTION & BOTTOM QUOTE
+         ======================================================================= -->
+    <section id="closing-reflection" class="topo-light rounded-t-[2.5rem] sm:rounded-t-[3.5rem] shadow-[0_-20px_50px_rgba(0,0,0,0.45)] pt-20 pb-16 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto space-y-10">
+        <div class="rounded-3xl bg-white border border-slate-200/90 shadow-xl p-7 sm:p-11">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-200 mb-4">
+            Closing Reflection
+          </span>
+          <h2 id="closingHeading" class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-5">
+            Closing Reflection
+          </h2>
+          <p id="closingParagraph" class="text-slate-700 text-base sm:text-lg leading-relaxed">
+            <!-- Populated by JavaScript -->
+          </p>
+        </div>
+
+        <!-- Very Bottom Featured Closing Quote -->
+        <div class="rounded-3xl bg-slate-900 text-white p-8 sm:p-10 text-center shadow-2xl border border-slate-800">
+          <p id="closingBottomQuote" class="font-serif italic text-xl sm:text-3xl text-teal-200 leading-relaxed">
+            <!-- Populated by JavaScript -->
+          </p>
+          <p class="mt-4 text-xs sm:text-sm font-display tracking-wide uppercase text-slate-400">
+            Clhoe Jeen R. Banco • PCK 1 E-Portfolio
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOLDER MODAL DRAWER (DISPLAYS ENTRIES, MULTIPLE IMAGES & REFLECTIONS)
+       ========================================================================= -->
+  <div id="folderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-5xl max-h-[90vh] flex flex-col rounded-3xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden">
+      <!-- Header & Folder Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-7 py-5 border-b border-white/10 bg-slate-950/70">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-teal-400">Activities Folder</p>
+          <h3 id="modalFolderTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Activities</h3>
+          <p id="modalFolderSubtitle" class="text-xs sm:text-sm text-slate-400"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openFolderDrawer('activities')" id="tab-activities" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            Activities
+          </button>
+          <button onclick="openFolderDrawer('successful')" id="tab-successful" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            Most Successful Output
+          </button>
+          <button onclick="openFolderDrawer('improvement')" id="tab-improvement" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            Output Needs Improvement
+          </button>
+          <button onclick="closeFolderDrawer()" class="ml-1 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition" aria-label="Close folder">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Entries Container -->
+      <div id="modalEntriesList" class="p-5 sm:p-7 overflow-y-auto space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FULL-SCREEN IMAGE ZOOM LIGHTBOX
+       ========================================================================= -->
+  <div id="imageLightbox" onclick="closeLightbox()" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md cursor-zoom-out">
+    <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="self-end mb-3 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+        Close Zoom ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Zoomed portfolio photo" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain bg-slate-950" />
+      <p id="lightboxCaption" class="mt-3 text-slate-200 text-xs sm:text-sm text-center px-4"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT: RENDERING, PARALLAX, FOLDERS & LIGHTBOX
+       ========================================================================= -->
+  <script>
+    /**
+     * Escapes single quotes for safe inline attribute strings.
+     */
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    /**
+     * Generates a clean fallback block when an image is missing or a slot is blank.
+     */
+    function buildImageFallback(label, isBlank = false) {
+      return `
+        <div class="w-full h-full min-h-[180px] flex flex-col items-center justify-center p-5 text-center rounded-xl border border-dashed ${
+          isBlank ? 'border-slate-600 bg-slate-900/60 text-slate-400' : 'border-teal-500/30 bg-slate-950/80 text-slate-300'
+        }">
+          <svg class="w-8 h-8 mb-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-xs font-semibold">${label}</span>
+          <span class="text-[11px] opacity-70 mt-0.5">${isBlank ? 'Empty slot ready for future activity' : 'Image file in repository'}</span>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders all sections of the e-portfolio from PORTFOLIO_CONFIG.
+     */
+    function renderPortfolio() {
+      try {
+        const { home, about, courseOverview, folders, closingReflection } = PORTFOLIO_CONFIG;
+
+        // 1. Home Section
+        const mountainEl = document.getElementById('mountainLayer');
+        if (home.mountainImage && home.mountainImage.trim() !== '') {
+          mountainEl.style.backgroundImage = `url('${escapeAttr(home.mountainImage)}')`;
+        }
+
+        document.getElementById('homeBadge').textContent = home.badge;
+        document.getElementById('homeTitle').textContent = home.title;
+        document.getElementById('homeSubtitle').textContent = home.subtitle;
+
+        const homePortraitBox = document.getElementById('homePortraitBox');
+        if (home.homePortrait) {
+          homePortraitBox.onclick = () => openLightbox(home.homePortrait, home.title);
+          homePortraitBox.innerHTML = `
+            <img src="${home.homePortrait}" alt="${home.title}"
+                 class="w-full h-full object-cover object-top hover:scale-105 transition duration-500"
+                 onerror="this.parentElement.innerHTML = buildImageFallback('${escapeAttr(home.title)}')" />
+          `;
+        } else {
+          homePortraitBox.innerHTML = buildImageFallback(home.title);
+        }
+
+        // 2. About Section
+        document.getElementById('aboutHeading').textContent = about.heading;
+        document.getElementById('aboutBio').textContent = about.bio;
+        document.getElementById('aboutQuote').textContent = `"${about.quote}"`;
+
+        const aboutPortraitBox = document.getElementById('aboutPortraitBox');
+        if (about.aboutPortrait) {
+          aboutPortraitBox.onclick = () => openLightbox(about.aboutPortrait, `${home.title} — About Portrait`);
+          aboutPortraitBox.innerHTML = `
+            <img src="${about.aboutPortrait}" alt="${home.title}"
+                 class="w-full h-full object-cover object-top hover:scale-105 transition duration-500"
+                 onerror="this.parentElement.innerHTML = buildImageFallback('About Portrait')" />
+          `;
+        } else {
+          aboutPortraitBox.innerHTML = buildImageFallback('About Portrait');
+        }
+
+        const spideyBadgeBox = document.getElementById('spideyBadgeBox');
+        if (about.heroGraphic) {
+          spideyBadgeBox.innerHTML = `
+            <img src="${about.heroGraphic}" alt="Spidey Graphic"
+                 class="w-12 h-12 rounded-xl object-cover bg-slate-950 shrink-0"
+                 onerror="this.style.display='none'" />
+            <div class="text-left">
+              <p class="text-xs font-semibold text-white">Featured Hero Graphic</p>
+              <p class="text-[11px] text-teal-300">Click to zoom in</p>
+            </div>
+          `;
+        }
+
+        // 3. Course Overview Section
+        document.getElementById('courseOverviewHeading').textContent = courseOverview.heading;
+        document.getElementById('courseOverviewTitle').textContent = courseOverview.courseTitle;
+        document.getElementById('courseOverviewDescription').textContent = courseOverview.description;
+
+        // 4. Folder Entry Counts
+        document.getElementById('badgeActivities').textContent = `${folders.activities.entries.length} Entries`;
+        document.getElementById('badgeSuccessful').textContent = `${folders.successful.entries.length} Entry`;
+        document.getElementById('badgeImprovement').textContent = `${folders.improvement.entries.length} Entry`;
+
+        // 5. Closing Reflection Section
+        document.getElementById('closingHeading').textContent = closingReflection.heading;
+        document.getElementById('closingParagraph').textContent = closingReflection.paragraph;
+        document.getElementById('closingBottomQuote').textContent = `"${closingReflection.bottomQuote}"`;
+      } catch (err) {
+        console.error('Error rendering portfolio:', err);
+      }
+    }
+
+    /**
+     * Opens one of the three folders inside the modal drawer and renders multi-image cards.
+     */
+    function openFolderDrawer(folderKey) {
+      const folder = PORTFOLIO_CONFIG.folders[folderKey];
+      if (!folder) return;
+
+      document.getElementById('modalFolderTitle').textContent = folder.title;
+      document.getElementById('modalFolderSubtitle').textContent = folder.subtitle;
+
+      ['activities', 'successful', 'improvement'].forEach((key) => {
+        const tab = document.getElementById(`tab-${key}`);
+        if (key === folderKey) {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-400 text-slate-950 transition';
+        } else {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition';
+        }
+      });
+
+      const listEl = document.getElementById('modalEntriesList');
+      listEl.innerHTML = folder.entries.map((entry, idx) => {
+        const hasImages = Array.isArray(entry.images) && entry.images.length > 0;
+        const gridCols = entry.images && entry.images.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
+
+        const imagesMarkup = hasImages
+          ? `<div class="grid ${gridCols} gap-3 mb-4">
+              ${entry.images.map((imgSrc, imgIdx) => `
+                <div onclick="openLightbox('${escapeAttr(imgSrc)}', '${escapeAttr(entry.title)} (${imgIdx + 1} of ${entry.images.length})')"
+                     class="group relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-950 border border-white/10 cursor-zoom-in">
+                  <img src="${imgSrc}" alt="${entry.title} image ${imgIdx + 1}"
+                       class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                       onerror="this.parentElement.innerHTML = buildImageFallback('${escapeAttr(entry.title)}', ${Boolean(entry.isBlank)})" />
+                  <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-950/75 text-white backdrop-blur-sm">
+                    Zoom 🔍
+                  </span>
+                </div>
+              `).join('')}
+            </div>`
+          : `<div class="mb-4">${buildImageFallback(entry.title, Boolean(entry.isBlank))}</div>`;
+
+        return `
+          <article class="rounded-2xl p-5 sm:p-6 bg-slate-800/75 border ${entry.isBlank ? 'border-dashed border-slate-600' : 'border-white/10'} shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider ${entry.isBlank ? 'text-slate-400' : 'text-teal-300'}">
+                Entry #${idx + 1} ${entry.isBlank ? '• Blank Slot' : ''}
+              </span>
+              ${hasImages ? `<span class="text-xs text-slate-400">${entry.images.length} photo${entry.images.length > 1 ? 's' : ''}</span>` : ''}
+            </div>
+
+            <h4 class="font-display font-bold text-lg sm:text-xl text-white mb-3">${entry.title}</h4>
+
+            ${imagesMarkup}
+
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              ${entry.reflection}
+            </p>
+          </article>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('folderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * Closes the folder modal drawer.
+     */
+    function closeFolderDrawer() {
+      const modal = document.getElementById('folderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Opens the full-screen zoom lightbox for any photo.
+     */
+    function openLightbox(src, caption = '') {
+      if (!src) return;
+      const lightbox = document.getElementById('imageLightbox');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    /**
+     * Closes the full-screen zoom lightbox.
+     */
+    function closeLightbox() {
+      const lightbox = document.getElementById('imageLightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    /**
+     * Applies subtle scroll parallax across the mountain backdrop, hero content, and pine trees.
+     */
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroHeight = window.innerHeight || 800;
+      const mountainLayer = document.getElementById('mountainLayer');
+      const heroContent = document.getElementById('heroContent');
+      const pineLeft = document.getElementById('pineLeft');
+      const pineRight = document.getElementById('pineRight');
+
+      if (scrollY <= heroHeight * 1.25) {
+        const progress = Math.min(scrollY / heroHeight, 1);
+        mountainLayer.style.transform = `scale(${1 + progress * 0.07}) translateY(${scrollY * 0.14}px)`;
+        mountainLayer.style.opacity = `${Math.max(0, 1 - progress * 0.9)}`;
+
+        heroContent.style.transform = `translateY(${scrollY * 0.25}px)`;
+        heroContent.style.opacity = `${Math.max(0, 1 - progress * 1.15)}`;
+
+        pineLeft.style.transform = `translate3d(${-scrollY * 0.2}px, ${-scrollY * 0.15}px, 0)`;
+        pineRight.style.transform = `translate3d(${scrollY * 0.2}px, ${-scrollY * 0.15}px, 0)`;
+      }
+    }, { passive: true });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeFolderDrawer();
+      }
+    });
+
+    // Render portfolio on initial load
+    renderPortfolio();
+  </script>
+</body>
+</html>
