@@ -128,24 +128,32 @@
     .folder-sheet-2 {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     } 
-    /* Align hero head directly over portrait head on hover */
+  /* Place hero graphic near the bottom of the portrait */
 #spideyBadgeBox {
+  position: absolute !important;
+  bottom: 12px !important;
+  right: 8px !important;
+  top: auto !important;
+  left: auto !important;
+  width: 96px !important;
+  height: auto !important;
+  transform: none !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
+  overflow: visible !important;
 }
 #spideyBadgeBox img {
   width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: top center !important;
-  transform: scale(1.7);
-  transform-origin: top center;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: none !important;
 }
 #spideyBadgeBox p,
 #spideyBadgeBox span {
   display: none !important;
+}
 }
   </style>
 </head>
