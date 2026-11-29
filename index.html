@@ -127,7 +127,26 @@
     .folder-sheet-1,
     .folder-sheet-2 {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    } 
+    /* Align hero head directly over portrait head on hover */
+#spideyBadgeBox {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#spideyBadgeBox img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  transform: scale(1.7);
+  transform-origin: top center;
+}
+#spideyBadgeBox p,
+#spideyBadgeBox span {
+  display: none !important;
+}
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-teal-400 selection:text-slate-950">
